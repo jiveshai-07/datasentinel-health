@@ -1,0 +1,27 @@
+services:
+  kafka:
+    image: apache/kafka:latest
+    ports:
+      - "9092:9092"
+
+  spark:
+    image: apache/spark:4.0.2-python3
+    profiles: ["spark"]              # runs only when you ask for it
+    network_mode: "service:kafka"    # lets Spark reach Kafka at localhost:9092
+    user: root
+    working_dir: /work
+    volumes:
+      - .:/work
+      - spark-cache:/tmp/ivy
+    command: >
+      /opt/spark/bin/spark-submit
+      --master local[2]
+      --driver-memory 1g
+      --conf spark.sql.shuffle.partitions=4
+      --conf spark.ui.showConsoleProgress=false
+      --conf spark.jars.ivy=/tmp/ivy
+      --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.2
+      spark_job.py
+
+volumes:
+  spark-cache:
