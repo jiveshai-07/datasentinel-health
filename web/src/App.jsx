@@ -223,6 +223,15 @@ function Model({ data }) {
           ))}</tbody>
         </table></div>
       </section>
+      {data.federated && (
+        <section className="card wide">
+          <h2>Federated learning: 3 hospitals, no shared records</h2>
+          {data.federated.hospitals.map((h) => <Bar key={h.name} label={`${h.name}, ${fmt(h.patients)} patients`} value={h.alone_auc} text={h.alone_auc.toFixed(3)} />)}
+          <Bar label="Federated model" value={data.federated.federated_auc} text={data.federated.federated_auc.toFixed(3)} />
+          <Bar label="All records together" value={data.federated.central_auc} text={data.federated.central_auc.toFixed(3)} />
+          <p className="muted">ROC AUC on the same test patients. {data.federated.rounds} rounds of federated averaging, simulated on one computer.</p>
+        </section>
+      )}
     </div>
   )
 }

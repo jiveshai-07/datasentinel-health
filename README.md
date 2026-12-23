@@ -14,6 +14,7 @@ An AI model learns whatever it is given. Missing, impossible or repeated patient
 - Blocks model training when a batch has too many bad records (quality gate)
 - Trains and compares two diabetes risk models, tracked with **MLflow**
 - Checks the model for bias by sex and tests data drift detection (PSI)
+- Demonstrates **federated learning** (federated averaging) across three simulated hospitals
 - Shows the results in a responsive, installable web app that works offline
 
 ## Architecture
@@ -46,6 +47,7 @@ You need Python, Node.js and Docker Desktop. Commands are for Windows.
     py producer.py
     docker compose run --rm spark
     py train.py
+    py federated.py
     py export_web.py
     cd web
     npm install

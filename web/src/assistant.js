@@ -22,6 +22,9 @@ const TOPICS = [
   ['recall', ['what is recall', 'meaning of recall'], () => 'Recall is the share of real diabetes cases that the model catches.'],
   ['bias', ['is the model biased', 'what is bias', 'fairness between men and women'], (d) => `Recall is ${pct(d.model.bias.female.recall)} for women and ${pct(d.model.bias.male.recall)} for men. A large gap would suggest bias.`],
   ['drift', ['what is data drift', 'has the data changed', 'what is psi'], () => 'Data drift means new data looks different from training data. It is measured with PSI; above 0.2 is a large change.'],
+  ['federated', ['what is federated learning', 'do hospitals share data', 'federated model result'], (d) => d.federated
+    ? `Three pretend hospitals train locally and share only model weights. The federated model has ROC AUC ${d.federated.federated_auc.toFixed(3)}; with all records together it is ${d.federated.central_auc.toFixed(3)}.`
+    : 'Federated learning trains one model across sites by sharing model weights instead of records.'],
   ['privacy', ['is my data safe', 'do you upload my file', 'privacy', 'are names hidden'], () => 'Files are checked inside your browser and are not uploaded. Name, phone, email and address columns are hidden.'],
   ['check', ['how do i check a file', 'upload csv', 'download clean data'], () => 'Open Check, choose or drop a CSV file, then download the clean rows or the bad rows.'],
   ['predict', ['how is risk calculated', 'how does prediction work', 'what does predict do'], () => 'Predict uses a logistic regression with age group, sex, BMI, blood pressure and cholesterol. It is for study only.'],

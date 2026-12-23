@@ -1,5 +1,6 @@
 """Copies pipeline results into the web app. Run after train.py."""
 import json
+from pathlib import Path
 
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -25,6 +26,10 @@ result = {
         "average_percent": float(100 * df["Diabetes_binary"].mean()),
     },
 }
+fed = Path("data/federated_report.json")
+if fed.exists():                      # keep the federated demo on the website
+    result["federated"] = json.loads(fed.read_text())
+
 with open("web/public/results.json", "w") as f:
     json.dump(result, f, indent=2)
 print("Saved web/public/results.json")

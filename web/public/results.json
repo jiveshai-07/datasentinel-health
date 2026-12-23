@@ -49,5 +49,49 @@
       "HighChol": 0.8331925024430914
     },
     "average_percent": 13.819148936170214
+  },
+  "federated": {
+    "hospitals": [
+      {
+        "name": "Hospital A (younger patients)",
+        "patients": 4434,
+        "alone_auc": 0.7891
+      },
+      {
+        "name": "Hospital B (mixed)",
+        "patients": 4838,
+        "alone_auc": 0.7901
+      },
+      {
+        "name": "Hospital C (older patients)",
+        "patients": 4828,
+        "alone_auc": 0.7865
+      }
+    ],
+    "federated_auc": 0.7909,
+    "central_auc": 0.7909,
+    "rounds": 20,
+    "history": [
+      0.7902,
+      0.7904,
+      0.7905,
+      0.7907,
+      0.7908,
+      0.7908,
+      0.7908,
+      0.7909,
+      0.7909,
+      0.7909,
+      0.7909,
+      0.7909,
+      0.791,
+      0.791,
+      0.791,
+      0.7909,
+      0.7909,
+      0.7909,
+      0.7909,
+      0.7909
+    ]
   }
 }
