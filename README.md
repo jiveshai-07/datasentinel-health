@@ -8,6 +8,7 @@
 An AI model learns whatever it is given. Missing, impossible or repeated patient records can lead to wrong predictions.
 
 ## What it does
+- Runs the whole pipeline in order with **Apache Airflow**
 - Streams patient records through **Apache Kafka**
 - Cleans them with **Apache Spark**: finds missing, invalid and duplicate records and removes names
 - Blocks model training when a batch has too many bad records (quality gate)
@@ -34,7 +35,7 @@ An AI model learns whatever it is given. Missing, impossible or repeated patient
 Errors and duplicates were added on purpose to test the checks.
 
 ## Tech stack
-Python, Apache Kafka, Apache Spark, Docker, pandas, scikit-learn, MLflow, React, Vite, PWA, GitHub Actions
+Python, Apache Airflow, Apache Kafka, Apache Spark, Docker, pandas, scikit-learn, MLflow, React, Vite, PWA, GitHub Actions
 
 ## Run locally
 You need Python, Node.js and Docker Desktop. Commands are for Windows.
@@ -49,6 +50,19 @@ You need Python, Node.js and Docker Desktop. Commands are for Windows.
     cd web
     npm install
     npm run dev
+
+## Run with Airflow
+Run the steps above once first: the Spark step saves the Kafka connector that Airflow reuses.
+
+    docker compose --profile airflow up -d --build
+
+Open http://localhost:18080 and trigger `datasentinel_pipeline`:
+
+    reset topic → ingest to Kafka → clean with Spark → train → export to web
+
+If Airflow cannot replace the old output files, run:
+
+    docker compose --profile airflow exec -u root airflow bash -c "rm -rf /work/data/silver /work/data/quarantine /work/data/spark_report.json && chmod -R a+rwX /work/data /work/web/public /work/mlflow.db"
 
 ## Data
 [CDC Diabetes Health Indicators](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators) from the UCI repository. Patient names are made up.

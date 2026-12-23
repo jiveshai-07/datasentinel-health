@@ -3,6 +3,7 @@ services:
     image: apache/kafka:latest
     ports:
       - "9092:9092"
+      - "127.0.0.1:18080:8080"        # Airflow web page, this laptop only
 
   spark:
     image: apache/spark:4.0.2-python3
@@ -22,6 +23,22 @@ services:
       --conf spark.jars.ivy=/tmp/ivy
       --packages org.apache.spark:spark-sql-kafka-0-10_2.13:4.0.2
       spark_job.py
+
+  airflow:
+    build: ./airflow
+    profiles: ["airflow"]
+    network_mode: "service:kafka"
+    depends_on: [kafka]
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"   # no login, local use only
+      AIRFLOW__CORE__PARALLELISM: "1"                          # saves memory
+      AIRFLOW__API__WORKERS: "1"
+    volumes:
+      - .:/work
+      - ./dags:/opt/airflow/dags
+      - spark-cache:/opt/sparkjars:ro
 
 volumes:
   spark-cache:
