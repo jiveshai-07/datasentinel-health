@@ -1,24 +1,59 @@
-# DataSentinel Health
+# 🛡️ DataSentinel Health
 
-Checks patient data before an AI model learns from it.
+**Checks patient data before an AI model learns from it.**
 
-**Pipeline:** Kafka → Spark → quality gate → model training (MLflow) → web app
+🔗 **Live app:** https://jiveshai-07.github.io/datasentinel-health/
 
-- Finds missing, invalid and duplicate records, and removes names
-- Checks a diabetes risk model for bias (by sex) and tests drift detection
-- Installable web app for phone and laptop that works offline
+## The problem
+An AI model learns whatever it is given. Missing, impossible or repeated patient records can lead to wrong predictions.
 
-The hosted app shows exported pipeline results and checks CSV files inside the browser.
-Kafka and Spark run locally.
+## What it does
+- Streams patient records through **Apache Kafka**
+- Cleans them with **Apache Spark**: finds missing, invalid and duplicate records and removes names
+- Blocks model training when a batch has too many bad records (quality gate)
+- Trains and compares two diabetes risk models, tracked with **MLflow**
+- Checks the model for bias by sex and tests data drift detection (PSI)
+- Shows the results in a responsive, installable web app that works offline
 
-## Run
+## Architecture
+    Patient data → Kafka → Spark → Quality gate → Model training (MLflow) → Web app
+
+## Web app features
+- Dashboard with quality results and pipeline steps
+- CSV checker that runs in the browser, so files are never uploaded
+- Model comparison, bias and drift views
+- Diabetes risk estimate
+- Offline assistant (TF-IDF and cosine similarity)
+- Light and dark themes, and a demo login stored only on the device
+
+## Latest pipeline run
+| Records received | Clean | Quarantined | Duplicates removed |
+|---|---|---|---|
+| 20,400 | 18,800 | 1,200 | 400 |
+
+Errors and duplicates were added on purpose to test the checks.
+
+## Tech stack
+Python, Apache Kafka, Apache Spark, Docker, pandas, scikit-learn, MLflow, React, Vite, PWA, GitHub Actions
+
+## Run locally
+You need Python, Node.js and Docker Desktop. Commands are for Windows.
+
+    py -m pip install ucimlrepo pandas pyarrow scikit-learn mlflow kafka-python
     docker compose up -d
     py get_real_data.py
     py producer.py
     docker compose run --rm spark
     py train.py
     py export_web.py
-    cd web && npm install && npm run dev
+    cd web
+    npm install
+    npm run dev
 
-Data: CDC Diabetes Health Indicators (UCI, id 891). Patient names are made up.
-This is a study project, not a medical tool.
+## Data
+[CDC Diabetes Health Indicators](https://archive.ics.uci.edu/dataset/891/cdc+diabetes+health+indicators) from the UCI repository. Patient names are made up.
+
+## Limitations
+- The live site shows exported results. Kafka and Spark run locally, not online.
+- The login is a demo, not real security.
+- This is a study project. It is not a medical tool and does not give medical advice.
